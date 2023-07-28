@@ -2,9 +2,9 @@
 
 CORS（Cross-Origin Resource Sharing, オリジン間リソース共有）は、自身のオリジンから見た、別のオリジン（クロスオリジン）からのリクエストを許可するか決定する仕組みです。
 
-例えば、www.example.comからロードしたjsファイルが、api.example.comというAPIにAJAXリクエストを送って情報を取得するケースを考えた場合、api.example.comのAPIがCORSを許可していない場合、Webブラウザが持つセキュリティ機能であるSOP（同一オリジンポリシー Same Origin Policy）と呼ばれる、異なる生成元（origin）からのスクリプトによるリソースへのアクセスを制限する仕組みにより、api.example.comにAJAXリクエストはブロックされてしまいます。
+例えば、www.example.comからロードしたjsファイルが、api.example.comというAPIにAjaxリクエストを送って情報を取得するケースを考えた場合、api.example.comのAPIがCORSを許可していない場合、Webブラウザが持つセキュリティ機能であるSOP（同一オリジンポリシー Same Origin Policy）と呼ばれる、異なる生成元（origin）からのスクリプトによるリソースへのアクセスを制限する仕組みにより、api.example.comにAjaxリクエストはブロックされてしまいます。
 
-上記のAJAXリクエストをブロックされないためには、api.example.comのAPI側でCORSの許可設定をする必要があります。
+上記のAjaxリクエストをブロックされないためには、api.example.comのAPI側でCORSの許可設定をする必要があります。
 
 ## SOP違反の例
 
@@ -13,12 +13,12 @@ CORSが必要となる理由はブラウザに実装されたSOPの仕組みが�
 - 同一ドメイン
 - 同一ポート
 
-下記ケースの場合、SOPに違反しないためにはAJAXリクエストのURIは
+下記ケースの場合、SOPに違反しないためにはAjaxリクエストのURIは
 - プロトコル：HTTPS
 - ドメイン：www.example.com
 - ポート：443
 
-であることが条件となりますが、AJAXリクエストのURIのドメインがapi.example.comになっているため、SOP違反となり、AJAXリクエストが送信できません。
+であることが条件となりますが、AjaxリクエストのURIのドメインがapi.example.comになっているため、SOP違反となり、Ajaxリクエストが送信できません。
 
 ```mermaid
 sequenceDiagram
@@ -31,11 +31,9 @@ sequenceDiagram
     browser->>webサーバ: www.example.com
     webサーバ-->>browser: HTMLファイル取得(www.example.com/view/index.html)
     webサーバ-->>browser: JSファイル取得(www.example.com/js/api.js)
-    browser-->>api: AJAXリクエスト
+    browser-->>api: Ajaxリクエスト
     Note right of browser: SOP違反によりリクエスト失敗
 ```
-
-## 同一オリジン判断の例
 
 以下の表は、各行の URL が http://store.company.com/dir/page.html と同じオリジンであるかを比較したものです。
 
