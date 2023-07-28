@@ -2,7 +2,7 @@
 
 CORS（Cross-Origin Resource Sharing, オリジン間リソース共有）は、自身のオリジンから見た、別のオリジン（クロスオリジン）からのリクエストを許可するか決定する仕組みです。
 
-例えば、www.example.comから取得したjavascriptのファイルが、api.example.comというAPIにAJAXリクエストを送って情報を取得するケースを考えた場合、api.example.comのAPIがCORS対応していない場合、Webブラウザが持つセキュリティ機能であるSOP（同一オリジンポリシー Same Origin Policy）と呼ばれる仕組みにより、api.example.comにAJAXリクエストはブロックされてしまいます。
+例えば、www.example.comからロードしたjsファイルが、api.example.comというAPIにAJAXリクエストを送って情報を取得するケースを考えた場合、api.example.comのAPIがCORSを許可していない場合、Webブラウザが持つセキュリティ機能であるSOP（同一オリジンポリシー Same Origin Policy）と呼ばれる仕組みにより、api.example.comにAJAXリクエストはブロックされてしまいます。
 
 リクエストをブロックされないためには、api.example.com側でCORSの設定をする必要があります。
 
